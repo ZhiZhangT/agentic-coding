@@ -1,0 +1,13 @@
+# Agent scratch files
+.agent-handoff.md
+CLAUDE.local.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.vscode/
+.cursor/

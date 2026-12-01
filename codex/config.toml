@@ -1,0 +1,11 @@
+# Settings merged into ~/.codex/config.toml by install.sh (not symlinked:
+# the Codex app keeps its own model, plugin and MCP settings in that file).
+# Model is left as chosen in the app; add `model = "..."` here to pin one.
+
+approval_policy = "on-request"     # Codex asks when it needs to go beyond the sandbox
+sandbox_mode = "workspace-write"   # can edit the current project, nothing outside it
+model_reasoning_effort = "high"
+file_opener = "cursor"             # or "vscode": where clickable file links open
+
+[sandbox_workspace_write]
+network_access = true              # needed for uv/pnpm/cargo installs; set false for stricter isolation

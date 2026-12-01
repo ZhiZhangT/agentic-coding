@@ -1,0 +1,15 @@
+# Codex command rules (~/.codex/rules/default.rules).
+# "prompt" = always ask me first, even when the sandbox would allow it.
+# Test a command with: codex execpolicy check -- <command>
+
+prefix_rule(pattern = ["rm"], decision = "prompt")
+prefix_rule(pattern = ["rmdir"], decision = "prompt")
+prefix_rule(pattern = ["git", "rm"], decision = "prompt")
+prefix_rule(pattern = ["git", "clean"], decision = "prompt")
+prefix_rule(pattern = ["git", "reset", "--hard"], decision = "prompt")
+prefix_rule(pattern = ["git", "push"], decision = "prompt")
+prefix_rule(pattern = ["git", "rebase"], decision = "prompt")
+prefix_rule(pattern = ["git", "branch", "-D"], decision = "prompt")
+prefix_rule(pattern = ["sudo"], decision = "prompt")
+prefix_rule(pattern = ["git", "commit", "--no-verify"], decision = "prompt")
+prefix_rule(pattern = ["git", "commit", "-n"], decision = "prompt")
