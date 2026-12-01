@@ -1,43 +1,12 @@
-# Git hooks that hard-enforce "checks pass before commit/push" for agents and humans alike.
-# Setup per repo: `brew install lefthook` (once), copy this file to the repo root, run `lefthook install`.
-# Default below is Python; swap in the block for your stack.
-
+# Install with `lefthook install`. Update the commands in
+# scripts/verify-snapshot.sh when the project's test tooling changes.
 pre-commit:
-  parallel: true
   commands:
-    lint:
-      glob: "*.py"
-      run: uv run ruff check {staged_files}
-    format:
-      glob: "*.py"
-      run: uv run ruff format --check {staged_files}
-    types:
-      run: uv run pyright
-    unit-tests:
-      run: uv run pytest -q -m "not integration"
+    verify-staged-tree:
+      run: bash scripts/verify-snapshot.sh staged
 
 pre-push:
   commands:
-    all-tests:
-      run: uv run pytest -q
-
-# --- TypeScript (pnpm + Biome + Vitest) ---
-# pre-commit:
-#   parallel: true
-#   commands:
-#     check: { glob: "*.{ts,tsx,js,jsx,json}", run: pnpm biome check {staged_files} }
-#     types: { run: pnpm tsc --noEmit }
-#     tests: { run: pnpm vitest run }
-#
-# --- Rust ---
-# pre-commit:
-#   commands:
-#     fmt:    { glob: "*.rs", run: cargo fmt --check }
-#     clippy: { run: cargo clippy --all-targets -- -D warnings }
-#     tests:  { run: cargo test }
-#
-# --- Swift package ---
-# pre-commit:
-#   commands:
-#     format: { glob: "*.swift", run: swift-format lint --strict {staged_files} }
-#     tests:  { run: swift test }
+    verify-outgoing-tips:
+      run: bash scripts/verify-snapshot.sh outgoing
+      use_stdin: true

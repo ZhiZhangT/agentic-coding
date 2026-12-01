@@ -1,5 +1,5 @@
-# Codex command rules (~/.codex/rules/default.rules).
-# "prompt" = always ask me first, even when the sandbox would allow it.
+# Installed at ~/.codex/rules/agentic-coding.rules.
+# "prompt" = request approval for a matching command invocation.
 # Test a command with: codex execpolicy check -- <command>
 
 prefix_rule(pattern = ["rm"], decision = "prompt")

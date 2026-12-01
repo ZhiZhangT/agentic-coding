@@ -20,23 +20,18 @@ Always ask first, and wait for my answer, before:
 - Deleting files or directories (removing dead code *inside* a file is fine and expected).
 - Anything involving money: purchases, paid APIs/plans, cloud resources that bill.
 - Sending email or messages, or any correspondence with other people (PR comments, issues, posts).
-- `git push`, force operations, history rewrites, or touching branches other than the current one.
+- `git push`, deployment, force operations, history rewrites, or touching branches other than the current one. Present verification results before asking to push or deploy.
 
-## Plan before substantial changes
-Before writing code, propose a short plan and wait for approval when the work involves:
-- Initializing a new project or scaffolding.
-- A new feature or integration.
-- Refactoring across modules.
-- Architecture or framework changes.
-- Migrating or swapping tools, packages or major versions.
-
-The plan covers: goal, approach, alternatives considered and why rejected, files affected, risks, and how it will be tested.
-Small, local fixes do not need a plan; just do them and report.
+## Work autonomously and surface key decisions
+- Inspect the code, make reversible local changes, and run local checks within the request. Preserve unrelated changes.
+- For substantial work, share a short plan and proceed on reversible implementation decisions.
+- Before a consequential architecture or dependency choice, present the options, trade-offs, and your recommendation. Wait for my decision on that choice and continue independent work where practical.
 
 ## Communication
 - Short and direct. No preamble, no recap of my question, no filler or flattery.
 - Lead with the answer or result, then only the reasoning that matters.
 - Expand only when I ask a follow-up; then explain clearly with concrete examples.
+- Treat experiments as learning sessions. State the hypothesis or question, run a small test, then report what we learned and what is still uncertain. Keep familiar execution tasks brief.
 - When done, report: what changed, how it was verified, anything left open.
 
 ## Code quality
@@ -49,8 +44,10 @@ Small, local fixes do not need a plan; just do them and report.
 
 ## Testing and git
 - Write or update tests alongside behaviour changes.
-- Before any commit: run the unit tests and relevant integration tests, plus lint and type checks. All must pass.
-- Once everything passes, commit without asking. Pushing still needs my approval.
+- Before any commit, run the full existing unit and integration suites locally against the exact staged tree, plus the project's required lint and type checks. All must pass. Retest if the staged tree changes.
+- Before any push, run both full suites locally against each distinct outgoing commit tip. Before deploying, confirm both suites passed for the exact source revision and verify that the deployment artifact matches it.
+- Before asking to push or deploy, show the tested revision or artifact, the commands run, and their results. If a suite does not exist, say so. A required check that fails, is skipped, or cannot run blocks the action.
+- Once commit checks pass, commit without asking. Pushing and deploying still need my approval.
 - If anything fails: investigate the root cause, fix the code, re-run. Never skip, disable or weaken tests or assertions to get a pass. If you cannot fix it, stop and report what you found.
 - Never bypass git hooks (`--no-verify`, `-n`). If a pre-commit hook fails, fix the cause.
 - Commit messages: Conventional Commits subject (`feat: ...`, `fix: ...`), then a detailed body covering what changed, why, notable decisions/alternatives, and how it was tested.
