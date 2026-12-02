@@ -5,8 +5,8 @@
 ## Commands
 - Install: `uv sync`
 - Run: `uv run <...>`
-- Test: `uv run pytest`
-- Lint/format: `uv run ruff check --fix && uv run ruff format`
+- Full unit and integration suites: `uv run pytest -q` (configure discovery to include both)
+- Lint and format checks: `uv run ruff check` and `uv run ruff format --check`
 - Type check: `uv run pyright`
 
 ## Layout

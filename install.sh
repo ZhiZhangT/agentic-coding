@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Link this repo's config into ~/.codex, ~/.claude and ~/.agents.
-# Safe to re-run. Existing real files are backed up as <file>.bak-<timestamp>.
+# Safe to re-run. App-managed settings remain writable files.
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")" && pwd)"
@@ -22,19 +22,18 @@ link() {  # link <source in repo> <target in home>
 # Shared instructions (Codex reads this; Claude imports it via CLAUDE.md)
 link AGENTS.md                 "$HOME/.codex/AGENTS.md"
 
-# Codex. config.toml is also written by the Codex app (model, plugins, MCP),
-# so back it up and merge our settings into it instead of symlinking.
-if [ -f "$HOME/.codex/config.toml" ]; then
-  cp "$HOME/.codex/config.toml" "$HOME/.codex/config.toml.bak-$stamp"
+# Codex owns config.toml and default.rules. Seed config only when absent.
+codex_home="$HOME/.codex"
+python3 "$repo/install_settings.py" "$repo" "$codex_home/config.toml" "$HOME/.claude/settings.json"
+link codex/rules/default.rules "$codex_home/rules/agentic-coding.rules"
+legacy_rules="$codex_home/rules/default.rules"
+if [ -L "$legacy_rules" ] && [ "$legacy_rules" -ef "$repo/codex/rules/default.rules" ]; then
+  rm "$legacy_rules"
 fi
-python3 "$repo/codex/merge_config.py" "$repo/codex/config.toml" "$HOME/.codex/config.toml"
-link codex/rules/default.rules "$HOME/.codex/rules/default.rules"
 
 # Claude Code
 link claude/CLAUDE.md          "$HOME/.claude/CLAUDE.md"
-link claude/settings.json      "$HOME/.claude/settings.json"
 link claude/hooks/format.sh    "$HOME/.claude/hooks/format.sh"
-chmod +x "$repo/claude/hooks/format.sh"
 
 # Skills: same SKILL.md format, different folders per tool
 for skill in "$repo"/skills/*/; do
